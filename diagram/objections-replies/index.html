@@ -24,13 +24,13 @@
     try {
       // no theme chosen yet: follow the system setting
       var sys = window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-      var t = localStorage.getItem('theme');
+      var t = localStorage.getItem('wsd.theme');
       // a theme chosen with t holds only until the system setting changes
-      if (t && localStorage.getItem('themeSystem') !== sys) { t = null; localStorage.removeItem('theme'); }
+      if (t && localStorage.getItem('wsd.themeSystem') !== sys) { t = null; localStorage.removeItem('wsd.theme'); }
       t = t || sys;
       if (t === 'dark') document.documentElement.setAttribute('data-theme', t);
-      if (localStorage.getItem('blueLinks') !== 'off') document.documentElement.classList.add('colour');  // blue links (c): on by default
-      if (localStorage.getItem('headings') !== 'sans') document.documentElement.classList.add('serif-headings');
+      if (localStorage.getItem('wsd.blueLinks') !== 'off') document.documentElement.classList.add('colour');  // blue links (c): on by default
+      if (localStorage.getItem('wsd.headings') !== 'sans') document.documentElement.classList.add('serif-headings');
       // the band colour (b): midnight blue by default, or sepia or black
       var band = localStorage.getItem('wsd.bandColour') || 'crimson';
       if (band === 'crimson' || band === 'midnight' || band === 'black') document.documentElement.classList.add('band-' + band);

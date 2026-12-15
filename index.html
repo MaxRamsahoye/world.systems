@@ -29,9 +29,9 @@
       try {
         // no theme chosen yet: follow the system setting
         var sys = window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-        var t = localStorage.getItem('theme');
+        var t = localStorage.getItem('wsd.theme');
         // a theme chosen with t holds only until the system setting changes
-        if (t && localStorage.getItem('themeSystem') !== sys) { t = null; localStorage.removeItem('theme'); }
+        if (t && localStorage.getItem('wsd.themeSystem') !== sys) { t = null; localStorage.removeItem('wsd.theme'); }
         t = t || sys;
         if (t === 'dark') {
           document.documentElement.setAttribute('data-theme', t);
@@ -45,16 +45,16 @@
         }
       } catch (e) {}
       try {
-        if (localStorage.getItem('blueLinks') !== 'off') document.documentElement.classList.add('colour');  // blue links (c): on by default
+        if (localStorage.getItem('wsd.blueLinks') !== 'off') document.documentElement.classList.add('colour');  // blue links (c): on by default
         // ET Bembo headings are the default; f switches to Inter and back
-        if (localStorage.getItem('headings') !== 'sans') document.documentElement.classList.add('serif-headings');
+        if (localStorage.getItem('wsd.headings') !== 'sans') document.documentElement.classList.add('serif-headings');
         // the band colour (b): crimson by default, or sepia, midnight blue or black
         var band = localStorage.getItem('wsd.bandColour') || 'crimson';
         if (band === 'crimson' || band === 'midnight' || band === 'black') document.documentElement.classList.add('band-' + band);
         // design 2 is the default; d switches to design 1 and back
-        if (localStorage.getItem('design') !== '1') document.documentElement.classList.add('design-2');
+        if (localStorage.getItem('wsd.design') !== '1') document.documentElement.classList.add('design-2');
         // the Overview's shaded band is the default; h switches to dividing lines
-        if (localStorage.getItem('overviewStyle') === 'lines') document.documentElement.classList.add('overview-lines');
+        if (localStorage.getItem('wsd.overviewStyle') === 'lines') document.documentElement.classList.add('overview-lines');
       } catch (e) {}
     })();
   </script>
@@ -2550,9 +2550,9 @@
       }
 
       // Default: the clock. The ring stays as the fallback, for anyone who
-      // prefers reduced motion (or who sets localStorage.loader = 'ring').
+      // prefers reduced motion (or who sets localStorage['wsd.loader'] = 'ring').
       var useRing = false;
-      try { useRing = localStorage.getItem('loader') === 'ring'; } catch (e) {}
+      try { useRing = localStorage.getItem('wsd.loader') === 'ring'; } catch (e) {}
       if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) useRing = true;
       if (!useRing) {
         // the Doomsday Clock: the minute hand ticks from a quarter to
@@ -3571,7 +3571,7 @@
       // site, starts again from the down arrow
       function showOverview() {
         document.body.classList.add('overview-shown');
-        try { sessionStorage.setItem('overviewShown', '1'); } catch (e) {}
+        try { sessionStorage.setItem('wsd.overviewShown', '1'); } catch (e) {}
       }
       window.showOverview = showOverview;
 
@@ -3580,8 +3580,8 @@
         try {
           var nav = performance.getEntriesByType && performance.getEntriesByType('navigation')[0];
           var within = !!document.referrer && (function (r, s) { return r.origin === s.origin && r.pathname.indexOf(s.pathname) === 0; })(new URL(document.referrer), new URL('./', location.href));
-          keep = sessionStorage.getItem('overviewShown') === '1' && (!nav || nav.type !== 'reload') && (within || (nav && nav.type === 'back_forward'));
-          if (!keep) sessionStorage.removeItem('overviewShown');
+          keep = sessionStorage.getItem('wsd.overviewShown') === '1' && (!nav || nav.type !== 'reload') && (within || (nav && nav.type === 'back_forward'));
+          if (!keep) sessionStorage.removeItem('wsd.overviewShown');
         } catch (e) {}
         // shown at once, without fading in again
         if (keep && isDesign2()) {
@@ -3688,7 +3688,7 @@
 
       function currentTheme() {
         var stored;
-        try { stored = localStorage.getItem('theme'); } catch (e) {}
+        try { stored = localStorage.getItem('wsd.theme'); } catch (e) {}
         if (THEMES.indexOf(stored) !== -1) return stored;
         // no theme chosen yet: follow the system setting
         return systemDark && systemDark.matches ? 'dark' : 'light';
@@ -3703,13 +3703,13 @@
           root.setAttribute('data-theme', theme);
         }
         setFavicons(DARK_THEMES.indexOf(theme) !== -1);
-        if (!fromSystem) try { localStorage.setItem('theme', theme); localStorage.setItem('themeSystem', systemDark && systemDark.matches ? 'dark' : 'light'); } catch (e) {}
+        if (!fromSystem) try { localStorage.setItem('wsd.theme', theme); localStorage.setItem('wsd.themeSystem', systemDark && systemDark.matches ? 'dark' : 'light'); } catch (e) {}
       }
 
       // until a theme is chosen here (t), the page follows the system as it changes
       if (systemDark && systemDark.addEventListener) systemDark.addEventListener('change', function () {
         // a change of the system setting wins over a theme chosen with t
-        try { localStorage.removeItem('theme'); } catch (e) {}
+        try { localStorage.removeItem('wsd.theme'); } catch (e) {}
         applyTheme(currentTheme(), true);
       });
 
@@ -3754,13 +3754,13 @@
 
       function toggleColour() {
         var on = root.classList.toggle('colour');
-        try { localStorage.setItem('blueLinks', on ? 'on' : 'off'); } catch (err) {}
+        try { localStorage.setItem('wsd.blueLinks', on ? 'on' : 'off'); } catch (err) {}
       }
 
       // d switches between the two designs (see design 2 in the styles)
       function toggleDesign() {
         var on = root.classList.toggle('design-2');
-        try { localStorage.setItem('design', on ? '2' : '1'); } catch (err) {}
+        try { localStorage.setItem('wsd.design', on ? '2' : '1'); } catch (err) {}
         if (on && window.scrollY > 10 && window.showOverview) window.showOverview(true);
         if (window.placeOverview) window.placeOverview();
       }
@@ -3768,14 +3768,14 @@
       // f switches headings and subheadings to ET Bembo and back
       function toggleSerifHeadings() {
         var on = root.classList.toggle('serif-headings');
-        try { localStorage.setItem('headings', on ? 'serif' : 'sans'); } catch (err) {}
+        try { localStorage.setItem('wsd.headings', on ? 'serif' : 'sans'); } catch (err) {}
       }
 
       // h switches the Overview between its shaded band and short dividing lines
       function toggleOverviewLines() {
         var on = root.classList.toggle('overview-lines');
         if (window.placeOverview) window.placeOverview();
-        try { localStorage.setItem('overviewStyle', on ? 'lines' : 'band'); } catch (err) {}
+        try { localStorage.setItem('wsd.overviewStyle', on ? 'lines' : 'band'); } catch (err) {}
       }
 
 
@@ -3857,11 +3857,11 @@
       window.addEventListener('pagehide', function () {
         var now = Date.now();
         var ringing = liveTones.filter(function (t) { return t.t0 + t.d * 1000 > now + 100; });
-        try { sessionStorage.setItem('ttTones', JSON.stringify({ at: now, tones: ringing })); } catch (e) {}
+        try { sessionStorage.setItem('wsd.ttTones', JSON.stringify({ at: now, tones: ringing })); } catch (e) {}
       });
       (function () {
         var data = null;
-        try { data = JSON.parse(sessionStorage.getItem('ttTones')); sessionStorage.removeItem('ttTones'); } catch (e) {}
+        try { data = JSON.parse(sessionStorage.getItem('wsd.ttTones')); sessionStorage.removeItem('wsd.ttTones'); } catch (e) {}
         if (!data || !data.tones || !data.tones.length || Date.now() - data.at > 4000) return;
         try {
           if (!audioCtx) {

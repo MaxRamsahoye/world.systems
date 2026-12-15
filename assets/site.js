@@ -78,11 +78,11 @@
   window.addEventListener('pagehide', function () {
     var now = Date.now();
     var ringing = liveTones.filter(function (t) { return t.t0 + t.d * 1000 > now + 100; });
-    try { sessionStorage.setItem('ttTones', JSON.stringify({ at: now, tones: ringing })); } catch (e) {}
+    try { sessionStorage.setItem('wsd.ttTones', JSON.stringify({ at: now, tones: ringing })); } catch (e) {}
   });
   (function () {
     var data = null;
-    try { data = JSON.parse(sessionStorage.getItem('ttTones')); sessionStorage.removeItem('ttTones'); } catch (e) {}
+    try { data = JSON.parse(sessionStorage.getItem('wsd.ttTones')); sessionStorage.removeItem('wsd.ttTones'); } catch (e) {}
     if (!data || !data.tones || !data.tones.length || Date.now() - data.at > 4000) return;
     try {
       if (!audioCtx) {
@@ -163,7 +163,7 @@
 
   function currentTheme() {
     var t;
-    try { t = localStorage.getItem('theme'); } catch (e) {}
+    try { t = localStorage.getItem('wsd.theme'); } catch (e) {}
     if (THEMES.indexOf(t) !== -1) return t;
     // no theme chosen yet: follow the system setting
     return systemDark && systemDark.matches ? 'dark' : 'light';
@@ -185,13 +185,13 @@
     if (theme === 'light') root.removeAttribute('data-theme');
     else root.setAttribute('data-theme', theme);
     setFavicons(DARK.indexOf(theme) !== -1);
-    if (!fromSystem) try { localStorage.setItem('theme', theme); localStorage.setItem('themeSystem', systemDark && systemDark.matches ? 'dark' : 'light'); } catch (e) {}
+    if (!fromSystem) try { localStorage.setItem('wsd.theme', theme); localStorage.setItem('wsd.themeSystem', systemDark && systemDark.matches ? 'dark' : 'light'); } catch (e) {}
   }
 
   // until a theme is chosen here (t), the page follows the system as it changes
   if (systemDark && systemDark.addEventListener) systemDark.addEventListener('change', function () {
     // a change of the system setting wins over a theme chosen with t
-    try { localStorage.removeItem('theme'); } catch (e) {}
+    try { localStorage.removeItem('wsd.theme'); } catch (e) {}
     applyTheme(currentTheme(), true);
   });
 
@@ -458,7 +458,7 @@
     } else if (e.key === 'c' || e.key === 'C') {
       // c: toggle the blue link accent (shared with the article)
       var on = document.documentElement.classList.toggle('colour');
-      try { localStorage.setItem('blueLinks', on ? 'on' : 'off'); } catch (err) {}
+      try { localStorage.setItem('wsd.blueLinks', on ? 'on' : 'off'); } catch (err) {}
       playPianoClick();
       spawnRipple(pointer.x, pointer.y, getComputedStyle(document.body).color);
     } else if (e.key === 'b' || e.key === 'B') {
@@ -475,7 +475,7 @@
     } else if (e.key === 'f' || e.key === 'F') {
       // f: headings and subheadings in ET Bembo (shared with the article)
       var serif = document.documentElement.classList.toggle('serif-headings');
-      try { localStorage.setItem('headings', serif ? 'serif' : 'sans'); } catch (err) {}
+      try { localStorage.setItem('wsd.headings', serif ? 'serif' : 'sans'); } catch (err) {}
       playPianoClick();
       spawnRipple(pointer.x, pointer.y, getComputedStyle(document.body).color);
     } else if (e.key === 'Backspace' && (upBtn || backArrow)) {
