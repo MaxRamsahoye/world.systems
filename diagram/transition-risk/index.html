@@ -32,7 +32,7 @@
       if (localStorage.getItem('wsd.headings') !== 'sans') document.documentElement.classList.add('serif-headings');
       // the band colour (b): midnight blue by default, or sepia or black
       var band = localStorage.getItem('wsd.bandColour') || 'crimson';
-      if (band === 'crimson' || band === 'midnight' || band === 'black') document.documentElement.classList.add('band-' + band);
+      if (band !== 'black' && band !== 'white') band = 'crimson'; document.documentElement.classList.add('band-' + band);
     } catch (e) {}
   </script>
   <title>Transition Risk — World-System Dynamics</title>
@@ -346,6 +346,14 @@
     }
   </style>
   <link href="../../assets/diagrams.css?v=3e45f1d7" rel="stylesheet">
+  <style>
+    /* the white band (b): the light band, in white */
+    html.band-white:not([data-theme]) {
+      --inverse-bg: #ffffff !important;
+      --band-bg: #ffffff !important;
+      --inverse-bg-alt: #f2f2f2 !important;
+    }
+  </style>
 </head>
 <body>
   <a class="back-arrow" href="../../" aria-label="Back to the article" data-direct>
